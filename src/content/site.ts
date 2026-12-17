@@ -66,6 +66,9 @@ export const LINKS = {
   /* Mac App Store listing for the Safari extension. mt=12 keeps the link on
      Mac. The iPhone wallet is a different listing and is not this URL. */
   macAppStore: "https://apps.apple.com/app/zunia/id6816604128?mt=12",
+  /* Firefox Add-ons listing, add-on id wallet@zunialab.com. No locale in the
+     path, so Mozilla opens it in the reader's language. */
+  firefoxAddons: "https://addons.mozilla.org/firefox/addon/zunia-wallet/",
   /* App Store listing for the iPhone wallet, Zunia Wallet. Safari on iPhone
      and iPad is a separate extension and is not this URL. */
   appStore: "https://apps.apple.com/app/zunia-wallet/id6824444063",
@@ -152,9 +155,9 @@ export interface DownloadTarget {
 
 /**
  * One button per install surface. Chrome is the Chrome Web Store listing.
- * Safari on Mac is the Mac App Store app. The iPhone wallet is the App Store
- * listing. Android is the Google Play listing. Safari on iPhone and iPad is
- * still in review. Firefox is planned.
+ * Firefox is the Firefox Add-ons listing. Safari on Mac is the Mac App Store
+ * app. The iPhone wallet is the App Store listing. Android is the Google Play
+ * listing. Safari on iPhone and iPad is still in review.
  */
 export const DOWNLOADS: DownloadTarget[] = [
   {
@@ -178,11 +181,11 @@ export const DOWNLOADS: DownloadTarget[] = [
   {
     id: "firefox",
     label: "Firefox",
-    href: LINKS.githubExtension,
-    availability: "planned",
+    href: LINKS.firefoxAddons,
+    availability: "available",
     kind: "browser",
-    requirement: "Firefox 128 and later",
-    requirementShort: "Firefox",
+    requirement: "Firefox 140 and later",
+    requirementShort: "Firefox 140+",
   },
   {
     id: "ios",
@@ -373,10 +376,10 @@ export const PLATFORMS: Platform[] = [
     targets: [
       { label: "Chrome", availability: "available", href: LINKS.chromeWebStore },
       { label: "Safari", availability: "available", href: LINKS.macAppStore },
-      { label: "Firefox", availability: "planned" },
+      { label: "Firefox", availability: "available", href: LINKS.firefoxAddons },
     ],
     specs: [
-      { label: "Minimum browser", value: "Chrome 120, Safari on macOS 13" },
+      { label: "Minimum browser", value: "Chrome 120, Firefox 140, Safari on macOS 13" },
       { label: "Permissions", value: "Storage and active tab, per-site approval" },
       { label: "Package", value: "Reproducible build, checksum published per release" },
     ],
@@ -473,9 +476,8 @@ export interface ProvenanceItem {
 }
 
 /*
- * The block only protects anyone if the statuses are true. The Firefox add-on
- * is not published and the APK checksum is not posted yet, so they carry the
- * planned badge: an identifier marked available that does not exist teaches
+ * The block only protects anyone if the statuses are true. The APK checksum
+ * is not posted yet, so it carries the planned badge: an identifier marked available that does not exist teaches
  * the reader to trust whatever turns up at that name first.
  */
 export const PROVENANCE: ProvenanceItem[] = [
@@ -503,7 +505,13 @@ export const PROVENANCE: ProvenanceItem[] = [
     mono: true,
     href: LINKS.appStore,
   },
-  { label: "Firefox add-on id", value: "wallet@zunialab.com", status: "planned", mono: true },
+  {
+    label: "Firefox add-on id",
+    value: "wallet@zunialab.com",
+    status: "available",
+    mono: true,
+    href: LINKS.firefoxAddons,
+  },
   {
     label: "Chrome extension id",
     value: "ngokakoekdogobjmokipglbcclelgajk",
@@ -735,6 +743,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: "Product",
     links: [
       { label: "Chrome", href: LINKS.chromeWebStore },
+      { label: "Firefox", href: LINKS.firefoxAddons },
       { label: "Safari on Mac", href: LINKS.macAppStore },
       { label: "App Store", href: LINKS.appStore },
       { label: "Google Play", href: LINKS.playStore },
