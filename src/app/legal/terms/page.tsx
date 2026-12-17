@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <DocumentPage eyebrow="Terms" title="Terms of Service" updated="1 November 2026">
+    <DocumentPage eyebrow="Terms" title="Terms of Service" updated="17 December 2026">
       <Note>
         These terms cover the website, the documentation, and the Zunia clients published by
         Zunia Lab. They do not make Zunia a custodian, an exchange, or a bank. If you need a
@@ -91,15 +91,18 @@ export default function TermsPage() {
       <P>
         The Chrome extension is published on the{" "}
         <a href={LINKS.chromeWebStore} rel="noreferrer">Chrome Web Store</a>. That listing is
-        the only official Chrome download. Safari on Mac is published on the{" "}
+        the only official Chrome download. The Firefox extension is published on{" "}
+        <a href={LINKS.firefoxAddons} rel="noreferrer">Firefox Add-ons</a>. That listing is
+        the only official Firefox download, add-on id wallet@zunialab.com, and it requires
+        Firefox 140. Safari on Mac is published on the{" "}
         <a href={LINKS.macAppStore} rel="noreferrer">Mac App Store</a>. That listing is the
         only official Safari download, and it requires macOS 13. The Android app is published
         on <a href={LINKS.playStore} rel="noreferrer">Google Play</a>. That listing is the
         only official Android download, package com.zunialab.wallet. The iPhone wallet is
         published on the <a href={LINKS.appStore} rel="noreferrer">App Store</a> as Zunia
         Wallet, bundle com.zuniawallet.zuniaMobile. Safari on iPhone and iPad is in review.
-        Firefox support is planned, not shipped. Until those are listed, a link that claims
-        to be an official iPhone or iPad Safari download, or a Firefox download, is not ours.
+        Until it is listed, a link that claims to be an official iPhone or iPad Safari
+        download is not ours.
         The web dashboard is published only at app.zunialab.com.
       </P>
       <P>

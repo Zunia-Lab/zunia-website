@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function SecurityPage() {
   return (
-    <DocumentPage eyebrow="Trust" title="Security" updated="6 November 2026">
+    <DocumentPage eyebrow="Trust" title="Security" updated="17 December 2026">
       <Note>
         The useful security property of Zunia is narrow and concrete: the signing keys are
         created and kept on your device. We cannot sign for you, and we cannot take the keys
@@ -104,14 +104,16 @@ export default function SecurityPage() {
         The clients are open source under Apache 2.0. You can read the repositories. Official
         builds, once a store or a browser listing is live, should match the tag we publish.
         The Chrome build is published on the{" "}
-        <a href={LINKS.chromeWebStore} rel="noreferrer">Chrome Web Store</a>. The Mac build,
+        <a href={LINKS.chromeWebStore} rel="noreferrer">Chrome Web Store</a>. The Firefox build
+        is published on{" "}
+        <a href={LINKS.firefoxAddons} rel="noreferrer">Firefox Add-ons</a>. The Mac build,
         which installs the Safari extension, is published on the{" "}
         <a href={LINKS.macAppStore} rel="noreferrer">Mac App Store</a>. The Android app is
         published on <a href={LINKS.playStore} rel="noreferrer">Google Play</a>. The iPhone
         wallet is published on the <a href={LINKS.appStore} rel="noreferrer">App Store</a> as
-        Zunia Wallet. Firefox is planned, not shipped. Safari on iPhone and iPad is in store
-        review. The web dashboard is served only from app.zunialab.com. A download that claims
-        to be an official store build, other than those four listings, is not one we published.
+        Zunia Wallet. Safari on iPhone and iPad is in store review. The web dashboard is
+        served only from app.zunialab.com. A download that claims to be an official store
+        build, other than those five listings, is not one we published.
       </P>
       <P>
         Reproducible builds are planned, so a third party can rebuild a release and compare it

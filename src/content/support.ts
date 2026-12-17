@@ -1,6 +1,14 @@
 import { LINKS } from "@/content/site";
 
-export type SupportTopic = "keys" | "chrome" | "android" | "ios" | "safari" | "transactions" | "safety";
+export type SupportTopic =
+  | "keys"
+  | "chrome"
+  | "firefox"
+  | "android"
+  | "ios"
+  | "safari"
+  | "transactions"
+  | "safety";
 
 export interface SupportArticle {
   id: string;
@@ -16,6 +24,7 @@ export const SUPPORT_TOPICS: { id: SupportTopic | "all"; label: string }[] = [
   { id: "all", label: "All" },
   { id: "keys", label: "Keys" },
   { id: "chrome", label: "Chrome" },
+  { id: "firefox", label: "Firefox" },
   { id: "android", label: "Android" },
   { id: "ios", label: "iPhone" },
   { id: "safari", label: "Safari" },
@@ -39,6 +48,18 @@ export const SUPPORT_ARTICLES: SupportArticle[] = [
     body: [
       "Add Zunia from the Chrome Web Store. That listing is the only official Chrome download.",
       "The extension id on the listing is ngokakoekdogobjmokipglbcclelgajk. If an install shows a different id, it is not this release.",
+    ],
+  },
+  {
+    id: "firefox-install",
+    topic: "firefox",
+    title: "Install Zunia in Firefox",
+    summary: "The official Firefox build is the Firefox Add-ons listing.",
+    href: LINKS.firefoxAddons,
+    linkLabel: "Add to Firefox",
+    body: [
+      "Add Zunia from Firefox Add-ons. That listing is the only official Firefox download, and it requires Firefox 140 or later.",
+      "The add-on id is wallet@zunialab.com. If an install shows a different id, it is not this release.",
     ],
   },
   {

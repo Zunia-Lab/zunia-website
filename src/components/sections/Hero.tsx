@@ -54,11 +54,13 @@ export function Hero() {
               </a>
             </Button>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {waiting.map((target) => (
-              <DownloadControl key={target.id} target={target} />
-            ))}
-          </div>
+          {waiting.length > 0 && (
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {waiting.map((target) => (
+                <DownloadControl key={target.id} target={target} />
+              ))}
+            </div>
+          )}
           <a
             href={LINKS.appConnect}
             rel="noreferrer"
