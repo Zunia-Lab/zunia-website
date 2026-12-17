@@ -5,7 +5,7 @@
       "namespace": "android_app",
       "package_name": "com.zunialab.wallet",
       "sha256_cert_fingerprints": [
-        "REPLACE_WITH_PLAY_APP_SIGNING_SHA256"
+        "56:94:ED:53:4F:47:F8:8C:D5:CE:99:86:D3:7C:11:A7:A9:F0:F8:38:CB:60:A7:3F:5E:D5:02:65:D3:E9:51:36"
       ]
     }
   }
