@@ -3,12 +3,12 @@
     "apps": [],
     "details": [
       {
-        "appID": "TEAMID.com.zuniawallet.zuniaMobile",
+        "appID": "64JHX3M6XH.com.zuniawallet.zuniaMobile",
         "paths": ["/wc", "/wc/*", "/connect", "/connect/*"]
       }
     ]
   },
   "webcredentials": {
-    "apps": ["TEAMID.com.zuniawallet.zuniaMobile"]
+    "apps": ["64JHX3M6XH.com.zuniawallet.zuniaMobile"]
   }
 }
