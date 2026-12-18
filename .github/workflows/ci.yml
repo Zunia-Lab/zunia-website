@@ -27,10 +27,10 @@ jobs:
       # @zunialab/* resolve through `link:../zunia-ui/...` (pnpm.overrides), so
       # the two repositories are checked out side by side, the same layout as a
       # developer machine and /srv/zunia/repos on the Hetzner host.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: zunia-website
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: Zunia-Lab/zunia-ui
           path: zunia-ui
@@ -38,10 +38,10 @@ jobs:
       # No `version:` here: pnpm comes from "packageManager" in package.json.
       # Giving both is the "Multiple versions of pnpm specified" error that has
       # failed every push since 2026-09-26.
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           package_json_file: zunia-website/package.json
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
