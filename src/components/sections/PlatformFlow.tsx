@@ -7,18 +7,18 @@ import { usePrefersReducedMotion } from "@/components/mocks/MockQr";
 
 const STEPS = [
   {
-    verb: "Propose",
+    verb: "Sign",
     surface: "Extension",
     title: "The browser asks",
-    body: "A dApp requests a signature. The popup decodes every message first: chain, fee, and destination, in plain language.",
+    body: "A dApp requests a signature. The popup decodes every message first: chain, fee, and destination, in plain language. The extension signs it there.",
     exchange: "osmosis-1 · 2 messages · fee shown before you sign",
   },
   {
-    verb: "Confirm",
+    verb: "Connect",
     surface: "Phone",
-    title: "The phone answers",
-    body: "Scan the code. Passcode or Face ID first. The signature is made on the phone and returned. The key never leaves it.",
-    exchange: "QR · expires in 60s · nothing exported",
+    title: "The phone answers sites",
+    body: "A site shows a code. Scan it with Zunia Mobile, or open its link on the same phone. Each request opens on the phone, to be approved there. The key never leaves it.",
+    exchange: "QR code or same-phone link · nothing exported",
   },
   {
     verb: "Track",
@@ -30,9 +30,9 @@ const STEPS = [
 ] as const;
 
 /**
- * How the three clients share one key. The extension starts a signature, the
- * phone can finish it, and the web dashboard never signs: it asks one of the
- * other two.
+ * How the three clients relate. The extension and the phone each sign their own
+ * requests, with the same phrase if it is restored on both, and nothing syncs
+ * between them. The web dashboard never signs: it asks one of the other two.
  */
 export function PlatformFlow() {
   const reduced = usePrefersReducedMotion();
@@ -56,8 +56,9 @@ export function PlatformFlow() {
           <span className="text-fg-dim">Three different jobs.</span>
         </h3>
         <Lede className="mt-6">
-          Pair once, by QR or with the same recovery phrase. The extension starts a transaction,
-          the phone can confirm it, and the web dashboard can only ask one of them to sign.
+          Restore the same recovery phrase on the extension and the phone to see the same
+          accounts on both. Nothing syncs between them: each one signs its own requests, and
+          the web dashboard can only ask one of them to sign.
         </Lede>
       </div>
 

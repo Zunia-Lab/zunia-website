@@ -30,7 +30,7 @@ export default function PrivacyPage() {
       </P>
       <P>
         This policy covers those surfaces. It does not cover a chain you connect to, a validator
-        you stake with, a hardware wallet vendor, an app store, or a third party that hosts a
+        you stake with, an app store, or a third party that hosts a
         node you choose. Those parties have their own operators and their own logs.
       </P>
 
@@ -96,7 +96,7 @@ export default function PrivacyPage() {
         <li>The display name you give an account, if you set one.</li>
         <li>Chain preferences, custom RPC or REST endpoints you add, and address-book entries you type.</li>
         <li>A cache of balances, staking positions, and recent activity so the screen can open without waiting on every chain.</li>
-        <li>The pairing record between the extension and the phone, so a proposal made on one device can be confirmed on the other.</li>
+        <li>The sites you connected and what you allowed each one to do.</li>
       </Ul>
       <P>
         That cache is a copy of public chain data plus your own notes. Uninstalling the client,
@@ -205,8 +205,8 @@ export default function PrivacyPage() {
 
       <H2>What the phone does on the network</H2>
       <P>
-        The phone holds the same keys as the extension when you restore the same phrase or pair
-        the two. It submits transactions the same way: your device signs, an endpoint broadcasts.
+        The phone holds the same keys as the extension when you restore the same phrase on
+        both. It submits transactions the same way: your device signs, an endpoint broadcasts.
         Biometric unlock stays on the phone. We do not receive the biometric template. The
         operating system does, under its own policy, and only to answer yes or no to the app.
       </P>
@@ -220,18 +220,10 @@ export default function PrivacyPage() {
         Zunia Wallet. Safari on iPhone and iPad is still in review.
       </P>
 
-      <H2>Hardware wallets</H2>
       <P>
-        Ledger Nano S Plus, Nano X, and Stax can connect over USB and WebHID. Keystone 3 can
-        connect by QR. In both cases the private key stays in the hardware device. Zunia builds
-        the transaction, the device signs it, and Zunia broadcasts the signature. We do not
-        receive the hardware seed. The hardware vendor&apos;s own software and firmware are outside
-        this policy.
-      </P>
-      <P>
-        The phone can also approve a transaction that was proposed on a computer, by scanning a
-        code, so the key never has to be imported into that computer. The code carries the
-        proposal, not the phrase.
+        Zunia Mobile can also connect to a site by QR code or by a link on the same phone. The
+        site&apos;s requests then open on the phone, where each one is approved or refused. The
+        phrase and the keys stay on the phone.
       </P>
 
       <H2>Mail you send us</H2>

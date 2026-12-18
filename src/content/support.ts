@@ -203,10 +203,9 @@ export const SUPPORT_ARTICLES: SupportArticle[] = [
     id: "hardware",
     topic: "keys",
     title: "Hardware wallets",
-    summary: "Ledger over USB, Keystone by QR. The seed stays in the device.",
+    summary: "Not supported. Zunia does not connect to Ledger or Keystone.",
     body: [
-      "Ledger Nano S Plus, Nano X, and Stax connect over USB and WebHID. Keystone 3 connects by QR.",
-      "Zunia prepares the unsigned transaction, the device signs, and the client broadcasts.",
+      "Zunia does not connect to hardware wallets such as Ledger or Keystone. The extension and Zunia Mobile generate the key on the device that uses it and keep it there, encrypted.",
     ],
   },
   {

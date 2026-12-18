@@ -106,7 +106,6 @@ function StructuredData() {
           "IBC transfers",
           "Stake",
           "Connect to Cosmos dApps",
-          "Hardware wallets: Ledger and Keystone",
           "Keys generated and encrypted on device",
         ],
         downloadUrl: LINKS.chromeWebStore,

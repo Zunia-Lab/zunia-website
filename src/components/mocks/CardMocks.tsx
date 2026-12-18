@@ -150,7 +150,6 @@ export function IbcTransferCard() {
         </div>
         <div className="mt-4 flex flex-col gap-2.5">
           <MicroRow label="Channel" value="channel-141" />
-          <MicroRow label="Est. time" value="~4.2s" tone="success" />
           <MicroRow
             label="Fees"
             value={`0.003 ${chainTicker(from.chainId)} + 0.001 ${chainTicker(to.chainId)}`}
@@ -169,9 +168,6 @@ export function BridgeCard() {
   const reduced = usePrefersReducedMotion();
   const [fromIndex, setFromIndex] = useState(0);
   const [progress, setProgress] = useState(18);
-  const [modeIndex, setModeIndex] = useState(0);
-  const modes = ["IBC", "EVM", "Solana"] as const;
-  const modeCount = modes.length;
 
   useEffect(() => {
     if (reduced) return;
@@ -182,15 +178,11 @@ export function BridgeCard() {
     const tick = window.setInterval(() => {
       setProgress((value) => (value >= 96 ? 14 : value + 1));
     }, 90);
-    const mode = window.setInterval(() => {
-      setModeIndex((value) => (value + 1) % modeCount);
-    }, 6800);
     return () => {
       window.clearInterval(hop);
       window.clearInterval(tick);
-      window.clearInterval(mode);
     };
-  }, [reduced, modeCount]);
+  }, [reduced]);
 
   const from = FROM_POOL[fromIndex] ?? FROM_POOL[0];
   const to = SAFRO;
@@ -203,7 +195,7 @@ export function BridgeCard() {
     <CardShell
       title="Bridge"
       className="h-full w-full"
-      aside={<StaticSegmented options={[...modes]} value={modes[modeIndex]} />}
+      aside={<StaticSegmented options={["IBC"]} value="IBC" />}
     >
       <div
         key={`from-${from.chainId}`}
@@ -429,49 +421,19 @@ export function PortfolioCard() {
   );
 }
 
-/** Device pairing: gated by the passcode, then a code with a short life. */
+/** Connecting Zunia Mobile to a site: the site shows a code and the phone scans it. */
 export function PairingCard({ className }: { className?: string } = {}) {
-  const reduced = usePrefersReducedMotion();
-  const [seconds, setSeconds] = useState(48);
-  const [seed, setSeed] = useState(0x5af70);
-
-  useEffect(() => {
-    if (reduced) return;
-    const id = window.setInterval(() => {
-      setSeconds((value) => {
-        if (value <= 1) {
-          setSeed((current) => (current + 0x9e3779b9) >>> 0);
-          return 60;
-        }
-        return value - 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [reduced]);
-
-  const urgent = seconds <= 12;
-
   return (
-    <CardShell title="Pair a device" className={cn("w-[min(300px,100%)]", className)}>
+    <CardShell title="Connect Zunia Mobile" className={cn("w-[min(300px,100%)]", className)}>
       <QrFrame size={132} className="mt-4">
-        <MockQr size={118} seed={seed} className="text-fg" />
+        <MockQr size={118} seed={0x5af70} className="text-fg" />
       </QrFrame>
       <p className="mt-3.5 m-0 text-[11px] leading-relaxed text-fg-muted">
-        Passcode or Face ID first, then a code that expires in 60 seconds. Keys stay on the
-        device.
+        Scan with Zunia Mobile. Each request then opens on the phone, to be approved there. Keys
+        stay on the device.
       </p>
-      <div
-        className={cn(
-          "mt-3 inline-flex items-center gap-2 rounded-full px-3.5 py-2.5 font-mono text-[9.5px]",
-          urgent
-            ? "bg-[var(--z-warning-fill)] text-[var(--z-warning-fg)]"
-            : "bg-[var(--z-glass-2)] text-fg-muted",
-        )}
-      >
-        expires in{" "}
-        <span className={cn("tabular-nums", urgent ? "text-[var(--z-warning)]" : "text-fg")}>
-          {seconds} s
-        </span>
+      <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-[var(--z-glass-2)] px-3.5 py-2.5 font-mono text-[9.5px] text-fg-muted">
+        waiting for the phone
       </div>
     </CardShell>
   );

@@ -22,7 +22,7 @@ export function Download() {
           </h2>
         </Reveal>
         <p className="mx-auto mt-6 max-w-[460px] text-pretty text-[16px] leading-[1.6] text-fg-muted">
-          Install the extension, then pair your phone. Two minutes, one recovery phrase.
+          Install the extension, the phone app, or both. Two minutes, one recovery phrase.
         </p>
 
         <div className="mt-9 flex flex-wrap justify-center gap-3">

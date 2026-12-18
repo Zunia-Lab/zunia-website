@@ -75,7 +75,7 @@ export function Developers() {
           </Reveal>
           <Lede className="mt-6 max-w-[500px]">
             Zunia implements the standard Cosmos wallet interface, so an existing integration
-            works unchanged. On mobile the same calls arrive over WalletConnect.
+            works unchanged. On mobile the same calls work in the browser built into Zunia Mobile.
           </Lede>
 
           <ol className="m-0 mt-8 flex list-none flex-col gap-3.5 p-0">
