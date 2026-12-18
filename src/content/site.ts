@@ -193,8 +193,8 @@ export const DOWNLOADS: DownloadTarget[] = [
     href: LINKS.appStore,
     availability: "available",
     kind: "store",
-    requirement: "iOS 13 and later",
-    requirementShort: "iOS 13+",
+    requirement: "iOS 15 and later",
+    requirementShort: "iOS 15+",
   },
   {
     id: "android",
@@ -202,8 +202,8 @@ export const DOWNLOADS: DownloadTarget[] = [
     href: LINKS.playStore,
     availability: "available",
     kind: "store",
-    requirement: "Android 8.0 and later",
-    requirementShort: "Android 8+",
+    requirement: "Android 7.0 and later",
+    requirementShort: "Android 7+",
   },
 ];
 
@@ -389,17 +389,16 @@ export const PLATFORMS: Platform[] = [
     id: "mobile",
     title: "Mobile wallet",
     meta: "iOS and Android",
-    body: "The same accounts in your pocket, unlocked with Face ID or fingerprint. Scan a QR code to approve a desktop transaction without exporting anything.",
+    body: "Your accounts in your pocket, unlocked with your wallet password, Face ID or fingerprint. Connect to sites and to the web dashboard by QR code or a same-phone link, and sign on the phone.",
     availability: "available",
     targets: [
       { label: "App Store", availability: "available", href: LINKS.appStore },
       { label: "Google Play", availability: "available", href: LINKS.playStore },
-      { label: "Direct APK", availability: "available" },
     ],
     specs: [
-      { label: "Minimum OS", value: "iOS 13, Android 8.0" },
-      { label: "Unlock", value: "Face ID, Touch ID, fingerprint or passcode" },
-      { label: "Air-gapped signing", value: "QR approval, no key ever leaves the phone" },
+      { label: "Minimum OS", value: "iOS 15, Android 7.0" },
+      { label: "Unlock", value: "Wallet password, or Face ID, Touch ID or fingerprint" },
+      { label: "Connect", value: "QR code or same-phone link through Zunia's relay; the key stays on the phone" },
     ],
     href: LINKS.githubMobile,
   },
@@ -671,7 +670,7 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: "Can I use the same wallet on desktop and phone?",
-    a: "Yes. Import the same recovery phrase, or pair the two by QR code. Accounts and names sync; the key itself stays on each device.",
+    a: "Yes. Import the same recovery phrase in the extension and in Zunia Mobile and you get the same accounts. Nothing syncs between them, and the key stays on each device.",
   },
   {
     q: "Is there a web version?",
@@ -683,7 +682,7 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: "What does it cost?",
-    a: "The wallet is free to install, and there is no premium tier. You pay the network fee for each transaction, shown before you sign. Swaps made with the Swap screen of the Zunia browser extension or of the web dashboard also carry a commission of 0.5% of the amount sold, paid to Zunia in the same transaction, in the token you sell, and shown before you sign. When the funds start on another chain and the swap runs on Osmosis, the commission is taken on that chain when the transfer is sent. If the swap then fails on Osmosis, the amount swapped comes back but the commission does not. A swap you make on another site or dApp and only sign with Zunia carries no Zunia commission. Sends, IBC transfers, staking and votes carry no commission, and Zunia takes no cut of staking rewards.",
+    a: "The wallet is free to install, and there is no premium tier. You pay the network fee for each transaction, shown before you sign. Swaps made with the Swap screen of the Zunia browser extension, of Zunia Mobile or of the web dashboard also carry a commission of 0.5% of the amount sold, paid to Zunia in the same transaction, in the token you sell, and shown before you sign. When the funds start on another chain and the swap runs on Osmosis, the commission is taken on that chain when the transfer is sent. If the swap then fails on Osmosis, the amount swapped comes back but the commission does not. A swap you make on another site or dApp and only sign with Zunia carries no Zunia commission. Sends, IBC transfers, staking and votes carry no commission, and Zunia takes no cut of staking rewards.",
   },
   {
     q: "Is the code public?",

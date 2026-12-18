@@ -67,7 +67,7 @@ export default function PrivacyPage() {
       <P>
         On the extension and the phone, that keystore is encrypted with AES-256. The wrapping
         key is held by the operating system keystore where the platform provides one, and the
-        phone can require a biometric or device passcode before it unwraps it. We do not receive
+        phone can require a biometric check before it unwraps it. We do not receive
         that wrapping key, the phrase, or the private keys. A support request cannot include
         them, and we will refuse any message that tries to send them.
       </P>
