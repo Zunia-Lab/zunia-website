@@ -16,9 +16,9 @@
     "@zunialab/fonts": "^0.1.0",
     "@zunialab/tokens": "^0.1.0",
     "@zunialab/ui": "^0.1.0",
-    "next": "16.4.4",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
+    "next": "16.5.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
     "simple-icons": "^16.34.0"
   },
   "devDependencies": {
@@ -27,7 +27,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.0",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "^6"
   },
