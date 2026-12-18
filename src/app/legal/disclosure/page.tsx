@@ -37,7 +37,7 @@ export default function DisclosurePage() {
       <Ul>
         <li>A lost phrase, a mistaken address, or a transaction you approved. We cannot reverse those, and the report will not change that.</li>
         <li>Phishing sites, fake tokens, or social accounts that are not ours. Tell us so we can warn people, but they are not a vulnerability in the client. There is no Zunia token to claim.</li>
-        <li>Issues in a chain, a validator, an RPC provider, a hardware wallet, or a store. Report those to their operators.</li>
+        <li>Issues in a chain, a validator, an RPC provider, or a store. Report those to their operators.</li>
         <li>Missing headers or best-practice nits that do not show a concrete impact, and reports from automated scanners with no explanation.</li>
         <li>Denial of service against a public endpoint we do not operate.</li>
       </Ul>

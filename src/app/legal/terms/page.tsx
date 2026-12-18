@@ -21,12 +21,11 @@ export default function TermsPage() {
 
       <H2>The software</H2>
       <P>
-        Zunia is self-custody wallet software for the Cosmos ecosystem, with support for chains
-        the registry lists, including EVM and Solana networks that the clients know how to
-        speak to. The clients that exist today are a browser extension and a phone app that can
-        share the same keys, and a web dashboard at app.zunialab.com. The dashboard reads chain
-        data and asks a wallet you connect to sign. It does not hold the signing key in the
-        browser.
+        Zunia is self-custody wallet software for the Cosmos ecosystem, with support for the
+        Cosmos chains the registry lists. The clients that exist today are a browser extension
+        and a phone app that can share the same keys, and a web dashboard at app.zunialab.com.
+        The dashboard reads chain data and asks a wallet you connect to sign. It does not hold
+        the signing key in the browser.
       </P>
       <P>
         The source is published under the Apache License 2.0, except where a file says
@@ -147,7 +146,7 @@ export default function TermsPage() {
       <H2>Security claims, stated narrowly</H2>
       <P>
         Keys are designed to stay on the device. The keystore uses AES-256, wrapped by the
-        operating system where the platform allows it. Hardware wallets keep their own seed.
+        operating system where the platform allows it.
         That is the design. It is not a completed third-party audit, a SOC report, or a bug
         bounty that is already paying out. An independent audit is planned. A bounty program
         is planned. Reproducible builds are planned. Until those exist, the site says planned.

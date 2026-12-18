@@ -50,18 +50,17 @@ export default function SecurityPage() {
         operating system answers yes or no.
       </P>
       <P>
-        The extension and the phone can hold the same phrase. Pairing lets the extension
-        propose a transaction and the phone confirm it. The proposal is not the key. The web
-        dashboard at app.zunialab.com never holds a key. It asks the extension, Keplr, or the
-        phone to sign, and each request opens there to be approved. The browser that shows it
-        does not receive a signing key.
+        The extension and the phone can hold the same phrase. Nothing syncs between them: each
+        one signs its own requests. A site can also connect to the phone by QR code or by a
+        link on the same phone. Its requests then open on the phone, to be approved or refused
+        there, and the key stays on the phone. The web dashboard at app.zunialab.com never
+        holds a key. It asks the extension, Keplr, or the phone to sign, and each request opens
+        there to be approved. The browser that shows it does not receive a signing key.
       </P>
-      <H3>Hardware</H3>
+      <H3>Hardware wallets</H3>
       <P>
-        Ledger Nano S Plus, Nano X, and Stax connect over USB and WebHID. Keystone 3 connects
-        by QR. The seed stays in the hardware. Zunia prepares the unsigned transaction, the
-        device signs, and the client broadcasts. A desktop transaction can also be approved by
-        scanning it with the phone, so the key does not have to be imported into that computer.
+        Zunia does not connect to hardware wallets such as Ledger or Keystone. The key is
+        generated and encrypted on the device that uses it.
       </P>
 
       <H2>What the clients do on the network</H2>

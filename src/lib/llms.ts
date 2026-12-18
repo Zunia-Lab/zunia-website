@@ -1,4 +1,4 @@
-import { CHAIN_COVERAGE, FAQ, LINKS, REGISTRY_STATS, SITE, WEB_APP } from "@/content/site";
+import { FAQ, LINKS, REGISTRY_STATS, SITE, WEB_APP } from "@/content/site";
 
 function address(mailto: string) {
   return mailto.replace(/^mailto:/, "");
@@ -22,7 +22,7 @@ Fees: every transaction pays the network fee to the chain, shown before signing.
 
 Chrome is published on the Chrome Web Store: ${LINKS.chromeWebStore}. Firefox is published on Firefox Add-ons: ${LINKS.firefoxAddons}. Safari on Mac is published on the Mac App Store: ${LINKS.macAppStore}. The iPhone wallet is published on the App Store: ${LINKS.appStore}. The Android app is published on Google Play: ${LINKS.playStore}. Safari on iPhone and iPad is in store review. The web dashboard is live at ${WEB_APP.href}. It holds no key: it connects the Zunia extension, Keplr, or Zunia Mobile by QR code, and every transaction it prepares is signed in that wallet. IBC Map Cosmos is live at ${LINKS.mapZone}. It shows public IBC transfers and holds no keys.
 
-Chain coverage, counted from the registry at build time: ${REGISTRY_STATS.mainnet} mainnet chains (${CHAIN_COVERAGE.breakdown.replace(/\.$/, "")}). Testnets are excluded. Custom chains can be added by RPC endpoint.
+Chain coverage, counted from the registry at build time: ${REGISTRY_STATS.cosmos} Cosmos mainnet chains, Safrochain included. EVM and Solana networks are not supported. Testnets are excluded. Custom chains can be added by RPC endpoint.
 
 ## Official
 

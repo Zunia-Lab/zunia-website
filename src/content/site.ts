@@ -24,7 +24,7 @@ export const SITE = {
   metaDescription:
     "Self-custody wallet for the Cosmos ecosystem. Hold, send, and stake from a browser extension and a phone that share the same keys. No account, no token.",
   /** Date the factual claims below were last reviewed. Shown next to the stats. */
-  claimsReviewedAt: "2026-11-01",
+  claimsReviewedAt: "2026-12-18",
   releaseChannel: "1.0 release candidate",
 } as const;
 
@@ -244,19 +244,18 @@ export interface SiteStat {
 
 export const STATS: SiteStat[] = [
   {
-    value: String(REGISTRY_STATS.mainnet),
-    label: "Chains supported",
+    value: String(REGISTRY_STATS.cosmos),
+    label: "Cosmos chains",
     detail: "from the Zunia chain registry, updated without an app release",
     method:
-      `Mainnet entries in the Zunia chain registry, counted at build time: ${REGISTRY_STATS.cosmos} Cosmos, ` +
-      `${REGISTRY_STATS.evm} EVM and ${REGISTRY_STATS.svm} Solana. Testnets and entries hidden in the wallet are excluded.`,
+      "Cosmos mainnet entries in the Zunia chain registry, counted at build time. Testnets and entries hidden in the wallet are excluded.",
   },
   {
-    value: "4.2s",
-    label: "Median transfer",
-    detail: "end to end across IBC, fee shown on both ends before signing",
+    value: "5",
+    label: "Stores",
+    detail: "Chrome, Firefox, Safari on Mac, the App Store and Google Play",
     method:
-      "Median wall-clock time from signature to destination acknowledgement, measured on Cosmos Hub to Safrochain over channel-141 during internal testing.",
+      "Public listings: the Chrome Web Store, Firefox Add-ons, the Mac App Store for Safari, the App Store for Zunia Wallet on iPhone, and Google Play. Safari on iPhone and iPad is still in review.",
   },
   {
     value: "0",
@@ -306,7 +305,7 @@ export const CAPABILITIES: Capability[] = [
   {
     id: "secure",
     title: "Secure",
-    body: "Ledger, Keystone and QR signing on mobile.",
+    body: "Keys generated and encrypted on your device.",
   },
   {
     id: "dashboard",
@@ -339,9 +338,9 @@ export interface ChainEntry {
 export { CHAINS, REGISTRY_STATS };
 
 export const CHAIN_COVERAGE = {
-  total: String(REGISTRY_STATS.mainnet),
+  total: String(REGISTRY_STATS.cosmos),
   note: "Chain metadata is read from the registry at runtime, so a new chain does not require an app release. Custom and testnet chains can be added by RPC endpoint.",
-  breakdown: `${REGISTRY_STATS.cosmos} Cosmos chains, ${REGISTRY_STATS.evm} EVM chains and ${REGISTRY_STATS.svm} Solana chain.`,
+  breakdown: "All of them are Cosmos chains, Safrochain included.",
   registryHref: LINKS.githubRegistry,
   listHref: LINKS.docsChains,
 } as const;
@@ -413,7 +412,6 @@ export const SECURITY_SPECS: PlatformSpec[] = [
   { label: "Derivation", value: "BIP44, coin type per chain" },
   { label: "Storage", value: "AES-256, OS keystore" },
   { label: "Unlock", value: "Passphrase or biometric" },
-  { label: "Hardware", value: "Ledger Nano S Plus, Nano X, Stax, Keystone 3" },
   { label: "Telemetry", value: "None by default" },
   { label: "Licence", value: "Apache 2.0" },
 ];
@@ -553,7 +551,7 @@ export const DEVELOPER_POINTS = [
   "Drop-in support for existing Cosmos dApps",
   "Amino and Direct signing, arbitrary messages",
   "Suggest a chain at runtime, testnets included",
-  "WalletConnect v2 for the same calls on mobile",
+  "The same calls in the browser built into Zunia Mobile",
 ] as const;
 
 export type CodeTokenKind =
@@ -581,7 +579,7 @@ export interface CodeLine {
 export const CONNECT_SNIPPET: CodeLine[] = [
   {
     n: 1,
-    tokens: [{ t: "// same call in the extension and over WalletConnect", k: "comment" }],
+    tokens: [{ t: "// same call in the extension and in Zunia Mobile", k: "comment" }],
   },
   {
     n: 2,
@@ -678,7 +676,7 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: "Which chains are supported?",
-    a: `${CHAIN_COVERAGE.total} chains from the Zunia chain registry: ${CHAIN_COVERAGE.breakdown.replace(/\.$/, "")}, including Safrochain. The list updates without an app release. Custom chains can be added by RPC endpoint.`,
+    a: `${CHAIN_COVERAGE.total} Cosmos chains from the Zunia chain registry, including Safrochain. The list updates without an app release. Custom chains can be added by RPC endpoint.`,
   },
   {
     q: "What does it cost?",
@@ -694,7 +692,7 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: "Do you support hardware wallets?",
-    a: "Ledger Nano S Plus, Nano X and Stax over USB and WebHID, and Keystone 3 by QR code. On mobile you can also approve a desktop transaction by scanning it, so the key never touches the computer.",
+    a: "No. Zunia does not connect to Ledger, Keystone or other hardware wallets. Your keys are generated and encrypted on your own device, and they are never sent to us.",
   },
 ];
 
