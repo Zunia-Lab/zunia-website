@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { macOrIpadPage, pick, type StoreLinks } from "./download.ts";
+import { macOrIpadPage, pick, previewPage, sharedUrl, type StoreLinks } from "./download.ts";
 
 const LINKS: StoreLinks = {
   appStore: "https://apps.apple.com/app/zunia-wallet/id6824444063",
@@ -28,6 +28,12 @@ const UA = {
   twitterbot: "Twitterbot/1.0",
   facebook: "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
   whatsapp: "WhatsApp/2.23.20.0 A",
+  linkedin: "LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)",
+  telegram: "TelegramBot (like TwitterBot)",
+  slack: "Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)",
+  discord: "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)",
+  imessage:
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_1) AppleWebKit/601.2.4 (KHTML, like Gecko) Version/9.0.1 Safari/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0",
 };
 
 const none = new URLSearchParams();
@@ -64,10 +70,10 @@ describe("pick", () => {
     }
   });
 
-  it("sends link-preview bots and unknown agents to the home page", () => {
-    assert.equal(url(UA.twitterbot), LINKS.home);
-    assert.equal(url(UA.facebook), LINKS.home);
-    assert.equal(url(UA.whatsapp), LINKS.home);
+  it("gives link-preview bots the preview page, and sends unknown agents to the home page", () => {
+    for (const ua of [UA.twitterbot, UA.facebook, UA.whatsapp, UA.linkedin, UA.telegram, UA.slack, UA.discord, UA.imessage]) {
+      assert.deepEqual(pick(ua, LINKS, none), { kind: "preview" }, ua);
+    }
     assert.equal(url(""), LINKS.home);
   });
 
@@ -77,7 +83,6 @@ describe("pick", () => {
     assert.equal(url(UA.winFirefox, q), `${LINKS.firefoxAddons}?utm_source=x&utm_campaign=download`);
     assert.equal(url(UA.android, q), `${LINKS.playStore}&referrer=utm_source%3Dx%26utm_campaign%3Ddownload`);
     assert.equal(url(UA.iphoneX, q), LINKS.appStore);
-    assert.equal(url(UA.twitterbot, q), LINKS.home);
   });
 
   it("caps a tag's length", () => {
@@ -92,5 +97,40 @@ describe("macOrIpadPage", () => {
     assert.match(html, /navigator\.maxTouchPoints > 1 \? "https:\/\/b\.example\/\\u003c\/script>" : "https:\/\/a\.example\/\?x=1&y=2"/);
     assert.match(html, /<meta http-equiv="refresh" content="0; url=https:\/\/a\.example\/\?x=1&amp;y=2">/);
     assert.ok(!html.includes("b.example/</script>"));
+  });
+});
+
+describe("sharedUrl", () => {
+  it("keeps only the campaign tags, in a fixed order", () => {
+    const q = new URLSearchParams("utm_campaign=download&fbclid=abc&utm_source=x");
+    assert.equal(sharedUrl("https://zunialab.com/download", q), "https://zunialab.com/download?utm_source=x&utm_campaign=download");
+    assert.equal(sharedUrl("https://zunialab.com/download", none), "https://zunialab.com/download");
+  });
+});
+
+describe("previewPage", () => {
+  const page = previewPage({
+    url: "https://zunialab.com/download?utm_source=x&utm_campaign=download",
+    title: 'Download "Zunia" <now>',
+    description: "Free.",
+    image: { url: "https://zunialab.com/og/download.jpg", type: "image/jpeg", width: 1600, height: 900, alt: "The ad" },
+    siteName: "Zunia",
+    xHandle: "@ZuniaLab",
+    home: "https://zunialab.com/#download",
+  });
+
+  it("carries X's large card and the Open Graph image", () => {
+    assert.match(page, /<meta name="twitter:card" content="summary_large_image">/);
+    assert.match(page, /<meta name="twitter:image" content="https:\/\/zunialab\.com\/og\/download\.jpg">/);
+    assert.match(page, /<meta property="og:image" content="https:\/\/zunialab\.com\/og\/download\.jpg">/);
+    assert.match(page, /<meta property="og:image:width" content="1600">/);
+    assert.match(page, /<meta name="twitter:site" content="@ZuniaLab">/);
+    assert.match(page, /<meta property="og:url" content="https:\/\/zunialab\.com\/download\?utm_source=x&amp;utm_campaign=download">/);
+  });
+
+  it("escapes its text and never sends the bot elsewhere", () => {
+    assert.match(page, /<title>Download &quot;Zunia&quot; &lt;now><\/title>/);
+    assert.ok(!page.includes("<now>"));
+    assert.ok(!/http-equiv|<script/i.test(page));
   });
 });
